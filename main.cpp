@@ -1,9 +1,33 @@
 #include <windows.h>
-#include <GL/glut.h>
+#include <GL/freeglut.h>
+
+// Inclusión modular de las 12 figuras por categoría geométrica
+#include "01-cotados/figura01.h"
+#include "01-cotados/figura02.h"
+#include "01-cotados/figura10.h"
+
+#include "02-cotados-y-cuadricula/figura03.h"
+#include "02-cotados-y-cuadricula/figura11.h"
+#include "02-cotados-y-cuadricula/figura12.h"
+
+#include "03-cuadricula-simetrica/figura04.h"
+#include "03-cuadricula-simetrica/figura06.h"
+#include "03-cuadricula-simetrica/figura08.h"
+
+#include "04-cuadricula-escalonada/figura05.h"
+#include "04-cuadricula-escalonada/figura07.h"
+#include "04-cuadricula-escalonada/figura09.h"
 
 // Variables de control de cámara y selector
 float anguloX = 25.0f;
 float anguloY = -35.0f;
+float zoomZ = -14.0f;
+float panX = -1.5f;
+float panY = -2.0f;
+
+int botonActivo = -1;
+int ultimoMouseX = 0;
+int ultimoMouseY = 0;
 int figuraActual = 1;
 
 void dibujarEjesLocales(float longitud = 6.0f) {
@@ -28,32 +52,6 @@ void dibujarEjesLocales(float longitud = 6.0f) {
 }
 
 // ==========================================
-// ESPACIO PARA LAS FUNCIONES DE CADA INTEGRANTE
-// ==========================================
-void dibujarFigura1() {
-    // Integrante 1: Ejemplo cubo de prueba (reemplazar por vértices de Fig. 1)
-    glBegin(GL_QUADS);
-        glColor3f(0.2f, 0.6f, 0.9f);
-        glVertex3f(0.0f, 0.0f, 0.0f);
-        glVertex3f(2.0f, 0.0f, 0.0f);
-        glVertex3f(2.0f, 2.0f, 0.0f);
-        glVertex3f(0.0f, 2.0f, 0.0f);
-    glEnd();
-}
-
-void dibujarFigura2() { /* Integrante 1 */ }
-void dibujarFigura3() { /* Integrante 2 */ }
-void dibujarFigura4() { /* Integrante 3 */ }
-void dibujarFigura5() { /* Integrante 4 */ }
-void dibujarFigura6() { /* Integrante 3 */ }
-void dibujarFigura7() { /* Integrante 4 */ }
-void dibujarFigura8() { /* Integrante 3 */ }
-void dibujarFigura9() { /* Integrante 4 */ }
-void dibujarFigura10() { /* Integrante 1 */ }
-void dibujarFigura11() { /* Integrante 2 */ }
-void dibujarFigura12() { /* Integrante 2 */ }
-
-// ==========================================
 // CONFIGURACIÓN OPENGL Y CALLBACKS
 // ==========================================
 void initGL() {
@@ -71,7 +69,7 @@ void display() {
     glLoadIdentity();
 
     // Posicionar cámara y aplicar rotación interactiva
-    glTranslatef(-1.5f, -2.0f, -14.0f);
+    glTranslatef(panX, panY, zoomZ);
     glRotatef(anguloX, 1.0f, 0.0f, 0.0f);
     glRotatef(anguloY, 0.0f, 1.0f, 0.0f);
 
@@ -119,7 +117,59 @@ void tecladoNormal(unsigned char key, int x, int y) {
     else if (key == '0') figuraActual = 10;
     else if (key == '-') figuraActual = 11;
     else if (key == '=') figuraActual = 12;
-    else if (key == 'r' || key == 'R') { anguloX = 25.0f; anguloY = -35.0f; } // Reset vista
+    else if (key == 'w' || key == 'W') zoomZ += 1.0f; // Acercar
+    else if (key == 's' || key == 'S') zoomZ -= 1.0f; // Alejar
+    else if (key == 'r' || key == 'R') {
+        anguloX = 25.0f;
+        anguloY = -35.0f;
+        zoomZ = -14.0f;
+        panX = -1.5f;
+        panY = -2.0f;
+    }
+    glutPostRedisplay();
+}
+
+void controlMouse(int button, int state, int x, int y) {
+    if (button == GLUT_LEFT_BUTTON || button == GLUT_RIGHT_BUTTON) {
+        if (state == GLUT_DOWN) {
+            botonActivo = button;
+            ultimoMouseX = x;
+            ultimoMouseY = y;
+        } else {
+            botonActivo = -1;
+        }
+    }
+    // Respaldo de rueda para sistemas X11
+    if (state == GLUT_DOWN) {
+        if (button == 3) { zoomZ += 1.0f; glutPostRedisplay(); }
+        if (button == 4) { zoomZ -= 1.0f; glutPostRedisplay(); }
+    }
+}
+
+void moverMouse(int x, int y) {
+    if (botonActivo == -1) return;
+
+    int dx = x - ultimoMouseX;
+    int dy = y - ultimoMouseY;
+
+    if (botonActivo == GLUT_LEFT_BUTTON) {
+        // Clic izquierdo: desplazar (pan) la escena
+        panX += dx * 0.02f;
+        panY -= dy * 0.02f;
+    } else if (botonActivo == GLUT_RIGHT_BUTTON) {
+        // Clic derecho: rotar sobre los ejes X e Y
+        anguloY += dx * 0.5f;
+        anguloX += dy * 0.5f;
+    }
+
+    ultimoMouseX = x;
+    ultimoMouseY = y;
+    glutPostRedisplay();
+}
+
+void ruedaMouse(int wheel, int direction, int x, int y) {
+    if (direction > 0) zoomZ += 1.0f; // Rueda hacia adelante: acercar
+    else               zoomZ -= 1.0f; // Rueda hacia atrás: alejar
     glutPostRedisplay();
 }
 
@@ -128,13 +178,16 @@ int main(int argc, char** argv) {
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
     glutInitWindowSize(800, 600);
     glutInitWindowPosition(100, 100);
-    glutCreateWindow("EC01 - Modelado 3D OpenGL (Teclas 1-9, 0, -, = | Flechas rotar)");
+    glutCreateWindow("EC01 OpenGL | Izq: Mover | Der: Rotar | Rueda: Zoom | R: Reset");
     
     initGL();
     glutDisplayFunc(display);
     glutReshapeFunc(reshape);
     glutSpecialFunc(teclasEspeciales);
     glutKeyboardFunc(tecladoNormal);
+    glutMouseFunc(controlMouse);
+    glutMotionFunc(moverMouse);
+    glutMouseWheelFunc(ruedaMouse);
     glutMainLoop();
     return 0;
 }
