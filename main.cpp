@@ -59,7 +59,9 @@ void initGL() {
     glClearDepth(1.0f);
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LEQUAL);
-    glShadeModel(GL_SMOOTH);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_LIGHTING);
+    glShadeModel(GL_FLAT);
     glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);
 }
 

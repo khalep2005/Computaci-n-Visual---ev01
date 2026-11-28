@@ -1,76 +1,118 @@
 #pragma once
 #include <GL/freeglut.h>
 
+// Figura 12 - Cotas divididas entre 10: X=[0..8.7], Y=[0..4.6], Z=[0..4.8]
+//
+// Rampa: de (X=0, Y=1.5) a (X=4.0, Y=4.6), techo plano hasta X=8.7
+// Ranura (tallo de la T): X=[2.8..8.7], Z=[2.0..2.8], profundidad 1.5 (Y=3.1..4.6)
+//
+// TUNEL EN "T INVERTIDA" (recorre toda la pieza a lo largo de X hasta la pared X=8.7):
+//   - Base ancha (28 x 8):  Z=[1.0..3.8], Y=[2.3..3.1]
+//   - Tallo (8 x 15):       Z=[2.0..2.8], Y=[3.1..4.6]   -> es la ranura superior
+//   La boca del tunel aparece sobre la rampa entre X=1.03 y X=2.06 (el "cuadrado").
+
+static void f12Quad(float x1, float y1, float z1, float x2, float y2, float z2,
+                    float x3, float y3, float z3, float x4, float y4, float z4) {
+    glVertex3f(x1, y1, z1); glVertex3f(x2, y2, z2);
+    glVertex3f(x3, y3, z3); glVertex3f(x4, y4, z4);
+}
+
 void dibujarFigura12() {
-    // Cotas divididas entre 10: X=[0..8.7], Y=[0..4.6], Z=[0..4.8]
-    // Ranura central: X=[2.8..8.7], Y=[3.1..4.6], Z=[2.0..2.8]
-    // 1. BASE (Y = 0), FRENTE (Z = 4.8) Y TRASERA (Z = 0)
+    // --- Parametros del tunel ---
+    const float zT0 = 1.0f, zT1 = 3.8f;      // ancho 28 centrado en Z = 2.4
+    const float yT0 = 2.3f;                  // piso del agujero
+    const float yT1 = 3.55f;                 // techo del agujero elevado hasta donde marcaste en rojo (X = 3.2)
+    const float pend = (4.6f - 1.5f) / 4.0f; // pendiente de la rampa = 0.775
+    const float xF = (yT0 - 1.5f) / pend;    // donde la rampa corta el piso (1.032)
+    const float xC = (yT1 - 1.5f) / pend;    // donde la rampa corta el borde superior del agujero (3.20)
+
+    // =====================================================
+    // 1. BASE, FRENTE, TRASERA E IZQUIERDA
+    // =====================================================
     glBegin(GL_QUADS);
         // Base Y = 0
         glColor3f(0.25f, 0.25f, 0.3f);
-        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(8.7f, 0.0f, 0.0f); glVertex3f(8.7f, 0.0f, 4.8f); glVertex3f(0.0f, 0.0f, 4.8f);
+        f12Quad(0,0,0,  8.7f,0,0,  8.7f,0,4.8f,  0,0,4.8f);
 
-        // Cara Frontal (Z = 4.8) - dividida en rectángulo inferior + trapecio superior
+        // Cara frontal (Z = 4.8)
         glColor3f(0.85f, 0.35f, 0.35f);
-        glVertex3f(0.0f, 0.0f, 4.8f); glVertex3f(8.7f, 0.0f, 4.8f); glVertex3f(8.7f, 1.5f, 4.8f); glVertex3f(0.0f, 1.5f, 4.8f);
-        glVertex3f(0.0f, 1.5f, 4.8f); glVertex3f(8.7f, 1.5f, 4.8f); glVertex3f(8.7f, 4.6f, 4.8f); glVertex3f(4.0f, 4.6f, 4.8f);
+        f12Quad(0,0,4.8f,  8.7f,0,4.8f,  8.7f,1.5f,4.8f,  0,1.5f,4.8f);
+        f12Quad(0,1.5f,4.8f,  8.7f,1.5f,4.8f,  8.7f,4.6f,4.8f,  4.0f,4.6f,4.8f);
 
-        // Cara Trasera (Z = 0)
+        // Cara trasera (Z = 0)
         glColor3f(0.75f, 0.28f, 0.28f);
-        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(8.7f, 0.0f, 0.0f); glVertex3f(8.7f, 1.5f, 0.0f); glVertex3f(0.0f, 1.5f, 0.0f);
-        glVertex3f(0.0f, 1.5f, 0.0f); glVertex3f(8.7f, 1.5f, 0.0f); glVertex3f(8.7f, 4.6f, 0.0f); glVertex3f(4.0f, 4.6f, 0.0f);
-    glEnd();
+        f12Quad(0,0,0,  8.7f,0,0,  8.7f,1.5f,0,  0,1.5f,0);
+        f12Quad(0,1.5f,0,  8.7f,1.5f,0,  8.7f,4.6f,0,  4.0f,4.6f,0);
 
-    // 2. CARA IZQUIERDA (X = 0) Y CARA DERECHA CON RANURA (X = 8.7)
-    glBegin(GL_QUADS);
-        // Izquierda (X = 0, altura 1.5)
+        // Izquierda (X = 0)
         glColor3f(0.7f, 0.25f, 0.25f);
-        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(0.0f, 0.0f, 4.8f); glVertex3f(0.0f, 1.5f, 4.8f); glVertex3f(0.0f, 1.5f, 0.0f);
-
-        // Derecha (X = 8.7)
-        glColor3f(0.65f, 0.22f, 0.22f);
-        // Bloque inferior completo hasta Y = 3.1
-        glVertex3f(8.7f, 0.0f, 0.0f); glVertex3f(8.7f, 0.0f, 4.8f); glVertex3f(8.7f, 3.1f, 4.8f); glVertex3f(8.7f, 3.1f, 0.0f);
-        // Columna trasera superior (Z = 0..2.0, Y = 3.1..4.6)
-        glVertex3f(8.7f, 3.1f, 0.0f); glVertex3f(8.7f, 3.1f, 2.0f); glVertex3f(8.7f, 4.6f, 2.0f); glVertex3f(8.7f, 4.6f, 0.0f);
-        // Columna delantera superior (Z = 2.8..4.8, Y = 3.1..4.6)
-        glVertex3f(8.7f, 3.1f, 2.8f); glVertex3f(8.7f, 3.1f, 4.8f); glVertex3f(8.7f, 4.6f, 4.8f); glVertex3f(8.7f, 4.6f, 2.8f);
+        f12Quad(0,0,0,  0,0,4.8f,  0,1.5f,4.8f,  0,1.5f,0);
     glEnd();
 
-    // 3. RAMPA INCLINADA Y TECHOS SUPERIORES (Y = 4.6)
-    // Altura de la rampa en X = 2.8: y = 1.5 + (2.8 / 4.0) * (4.6 - 1.5) = 3.67
+    // =====================================================
+    // 2. CARA DERECHA / PARED TRASERA (X = 8.7) CON LA "T INVERTIDA" AMPLIA ABIERTA
+    // =====================================================
+    glBegin(GL_QUADS);
+        glColor3f(0.65f, 0.22f, 0.22f);
+        // Franja inferior (Y = 0..2.3), completa
+        f12Quad(8.7f,0,0,     8.7f,0,4.8f,     8.7f,yT0,4.8f,   8.7f,yT0,0);
+        // Franjas laterales de la base ancha del tunel (Y = 2.3..3.98)
+        f12Quad(8.7f,yT0,0,   8.7f,yT0,zT0,    8.7f,yT1,zT0,    8.7f,yT1,0);
+        f12Quad(8.7f,yT0,zT1, 8.7f,yT0,4.8f,   8.7f,yT1,4.8f,   8.7f,yT1,zT1);
+        // Columnas superiores a cada lado del tallo (Y = 3.98..4.6)
+        f12Quad(8.7f,yT1,0,   8.7f,yT1,2.0f,   8.7f,4.6f,2.0f,  8.7f,4.6f,0);
+        f12Quad(8.7f,yT1,2.8f,8.7f,yT1,4.8f,   8.7f,4.6f,4.8f,  8.7f,4.6f,2.8f);
+    glEnd();
+
+    // =====================================================
+    // 3. RAMPA INCLINADA Y TECHOS (agujero grande hasta X = 3.20)
+    // =====================================================
     glBegin(GL_QUADS);
         glColor3f(0.95f, 0.55f, 0.35f);
-        // Tramo inferior continuo de la rampa (X = 0..2.8)
-        glVertex3f(0.0f, 1.5f, 0.0f); glVertex3f(0.0f, 1.5f, 4.8f); glVertex3f(2.8f, 3.67f, 4.8f); glVertex3f(2.8f, 3.67f, 0.0f);
+        // Antes de la boca (X = 0..xF), todo el ancho
+        f12Quad(0,1.5f,0,      0,1.5f,4.8f,     xF,yT0,4.8f,    xF,yT0,0);
+        // Junto a la boca grande (X = xF..3.20), a los lados del agujero
+        f12Quad(xF,yT0,0,      xF,yT0,zT0,      xC,yT1,zT0,     xC,yT1,0);
+        f12Quad(xF,yT0,zT1,    xF,yT0,4.8f,     xC,yT1,4.8f,    xC,yT1,zT1);
+        // Tramos superiores de la rampa (X = 3.20..4.0), a cada lado de la ranura central
+        f12Quad(xC,yT1,0,      xC,yT1,2.0f,     4.0f,4.6f,2.0f,  4.0f,4.6f,0);
+        f12Quad(xC,yT1,2.8f,   xC,yT1,4.8f,     4.0f,4.6f,4.8f,  4.0f,4.6f,2.8f);
 
-        // Tramo superior izquierdo de la rampa (X = 2.8..4.0, Z = 0..2.0)
-        glVertex3f(2.8f, 3.67f, 0.0f); glVertex3f(2.8f, 3.67f, 2.0f); glVertex3f(4.0f, 4.6f, 2.0f); glVertex3f(4.0f, 4.6f, 0.0f);
-        // Tramo superior derecho de la rampa (X = 2.8..4.0, Z = 2.8..4.8)
-        glVertex3f(2.8f, 3.67f, 2.8f); glVertex3f(2.8f, 3.67f, 4.8f); glVertex3f(4.0f, 4.6f, 4.8f); glVertex3f(4.0f, 4.6f, 2.8f);
-
-        // Techos planos superiores (X = 4.0..8.7, Y = 4.6)
+        // Techos planos superiores (Y = 4.6)
         glColor3f(0.98f, 0.7f, 0.45f);
-        glVertex3f(4.0f, 4.6f, 0.0f); glVertex3f(4.0f, 4.6f, 2.0f); glVertex3f(8.7f, 4.6f, 2.0f); glVertex3f(8.7f, 4.6f, 0.0f);
-        glVertex3f(4.0f, 4.6f, 2.8f); glVertex3f(4.0f, 4.6f, 4.8f); glVertex3f(8.7f, 4.6f, 4.8f); glVertex3f(8.7f, 4.6f, 2.8f);
+        f12Quad(4.0f,4.6f,0,     4.0f,4.6f,2.0f,   8.7f,4.6f,2.0f,  8.7f,4.6f,0);
+        f12Quad(4.0f,4.6f,2.8f,  4.0f,4.6f,4.8f,   8.7f,4.6f,4.8f,  8.7f,4.6f,2.8f);
     glEnd();
 
-    // 4. INTERIOR DE LA RANURA CENTRAL (X = 2.8..8.7, Z = 2.0..2.8)
+    // =====================================================
+    // 4. RANURA SUPERIOR (tallo de la T): paredes laterales desde X = 3.20
+    // =====================================================
     glBegin(GL_QUADS);
-        // Piso de la ranura (Y = 3.1)
-        glColor3f(0.8f, 0.45f, 0.25f);
-        glVertex3f(2.8f, 3.1f, 2.0f); glVertex3f(2.8f, 3.1f, 2.8f); glVertex3f(8.7f, 3.1f, 2.8f); glVertex3f(8.7f, 3.1f, 2.0f);
-
-        // Pared vertical de inicio de ranura (X = 2.8, Y = 3.1..3.67)
         glColor3f(0.6f, 0.2f, 0.2f);
-        glVertex3f(2.8f, 3.1f, 2.0f); glVertex3f(2.8f, 3.1f, 2.8f); glVertex3f(2.8f, 3.67f, 2.8f); glVertex3f(2.8f, 3.67f, 2.0f);
+        // Paredes laterales inclinadas (X = 3.20..4.0)
+        f12Quad(xC,yT1,2.0f,   4.0f,yT1,2.0f,   4.0f,4.6f,2.0f,  xC,yT1,2.0f);
+        f12Quad(xC,yT1,2.8f,   4.0f,yT1,2.8f,   4.0f,4.6f,2.8f,  xC,yT1,2.8f);
+        // Paredes laterales rectas (X = 4.0..8.7)
+        f12Quad(4.0f,yT1,2.0f,  8.7f,yT1,2.0f,   8.7f,4.6f,2.0f,  4.0f,4.6f,2.0f);
+        f12Quad(4.0f,yT1,2.8f,  8.7f,yT1,2.8f,   8.7f,4.6f,2.8f,  4.0f,4.6f,2.8f);
+    glEnd();
 
-        // Paredes laterales internas de la ranura (tramo inclinado X = 2.8..4.0)
-        glVertex3f(2.8f, 3.1f, 2.0f); glVertex3f(4.0f, 3.1f, 2.0f); glVertex3f(4.0f, 4.6f, 2.0f); glVertex3f(2.8f, 3.67f, 2.0f);
-        glVertex3f(2.8f, 3.1f, 2.8f); glVertex3f(4.0f, 3.1f, 2.8f); glVertex3f(4.0f, 4.6f, 2.8f); glVertex3f(2.8f, 3.67f, 2.8f);
+    // =====================================================
+    // 5. TUNEL (base ancha de la T): piso, paredes y techo (hasta la pared trasera X = 8.7)
+    // =====================================================
+    glBegin(GL_QUADS);
+        // Piso (Y = 2.3)
+        glColor3f(0.8f, 0.45f, 0.25f);
+        f12Quad(xF,yT0,zT0,  8.7f,yT0,zT0,  8.7f,yT0,zT1,  xF,yT0,zT1);
 
-        // Paredes laterales internas de la ranura (tramo recto X = 4.0..8.7)
-        glVertex3f(4.0f, 3.1f, 2.0f); glVertex3f(8.7f, 3.1f, 2.0f); glVertex3f(8.7f, 4.6f, 2.0f); glVertex3f(4.0f, 4.6f, 2.0f);
-        glVertex3f(4.0f, 3.1f, 2.8f); glVertex3f(8.7f, 3.1f, 2.8f); glVertex3f(8.7f, 4.6f, 2.8f); glVertex3f(4.0f, 4.6f, 2.8f);
+        // Paredes laterales del tunel (Z = 1.0 y Z = 3.8)
+        glColor3f(0.6f, 0.2f, 0.2f);
+        f12Quad(xF,yT0,zT0,  8.7f,yT0,zT0,  8.7f,yT1,zT0,  xC,yT1,zT0);
+        f12Quad(xF,yT0,zT1,  8.7f,yT0,zT1,  8.7f,yT1,zT1,  xC,yT1,zT1);
+
+        // Techo interior del tunel (Y = 3.98): desde X = 3.20 hasta la pared trasera X = 8.7
+        glColor3f(0.5f, 0.17f, 0.17f);
+        f12Quad(xC,yT1,zT0,  8.7f,yT1,zT0,  8.7f,yT1,2.0f,  xC,yT1,2.0f);
+        f12Quad(xC,yT1,2.8f, 8.7f,yT1,2.8f,  8.7f,yT1,zT1,   xC,yT1,zT1);
     glEnd();
 }
