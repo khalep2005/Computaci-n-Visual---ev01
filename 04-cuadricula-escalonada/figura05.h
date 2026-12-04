@@ -40,19 +40,21 @@ void dibujarFigura5() {
     glColor3f(0.25f, 0.55f, 0.85f);
     // Base inferior (Y = 0)
     f5Quad(0,0,0,  6,0,0,  6,0,6,  0,0,6);
-    // Triángulo frontal (Y = 2)
+    // Triangulo frontal derecho (Y = 2)
     f5Tri(6,2,6,  4,2,6,  6,2,4);
-    // Triángulo izquierdo del chaflán (Y = 2)
+    // Triangulo frontal izquierdo (Y = 2)
     f5Tri(0,2,6,  2,2,6,  0,2,4);
     // Plataforma media (Y = 4)
     f5Quad(0,4,2,  6,4,2,  6,4,4,  0,4,4);
     f5Quad(2,4,4,  4,4,4,  4,4,6,  2,4,6);
     f5Tri(4,4,4,   6,4,4,  4,4,6);
     f5Tri(0,4,4,   2,4,4,  2,4,6);
-    // Tope torre trasera (Y = 6)
+    // Torre izquierda (Y = 6)
     f5Quad(0,6,0,  2,6,0,  2,6,2,  0,6,2);
-    // Tope bloque derecho (Y = 6)
+    // Torre derecha (Y = 6)
     f5Quad(4,6,0,  6,6,0,  6,6,2,  4,6,2);
+
+
 
     // --- Caras Verticales (Amarillo) ---
     glColor3f(0.90f, 0.78f, 0.30f);
@@ -67,19 +69,21 @@ void dibujarFigura5() {
     f5Quad(0,0,0,  0,0,6,  0,2,6,  0,2,0);
     f5Quad(0,2,0,  0,2,4,  0,4,4,  0,4,0);
     f5Quad(0,4,0,  0,4,2,  0,6,2,  0,6,0);
-    // Atrás Z = 0
+    // Atras Z = 0
     f5Quad(0,0,0,  6,0,0,  6,4,0,  0,4,0);
     f5Quad(0,4,0,  3,4,0,  2,6,0,  0,6,0);
     f5Quad(3,4,0,  6,4,0,  6,6,0,  4,6,0);
-    // Frente de la torre y bloque derecho en Z = 2
+    // Frente de la torre Z = 2
     f5Quad(0,4,2,  3,4,2,  2,6,2,  0,6,2);
     f5Quad(3,4,2,  6,4,2,  6,6,2,  4,6,2);
 
-    // --- Caras Inclinadas / Chaflanes (Morado) ---
+
+
+    // --- Caras Inclinadas (Morado) ---
     glColor3f(0.65f, 0.40f, 0.80f);
-    // Chaflán frontal
+    // Chaflan derecho
     f5Quad(4,2,6,  6,2,4,  6,4,4,  4,4,6);
-    // Chaflán izquierdo
+    // Chaflan izquierdo
     f5Quad(0,2,4,  2,2,6,  2,4,6,  0,4,4);
     // Pendientes del valle superior
     f5Quad(2,6,0,  2,6,2,  3,4,2,  3,4,0);
@@ -91,28 +95,47 @@ void dibujarFigura5() {
     glColor3f(0.05f, 0.05f, 0.05f);
     glLineWidth(1.5f);
 
-    // Contorno base y verticales principales
-    f5Linea(0,0,6, 6,0,6);  f5Linea(6,0,6, 6,0,0);
-    f5Linea(6,0,6, 6,2,6);  f5Linea(0,0,6, 0,2,6);
-    f5Linea(6,0,0, 6,6,0);  f5Linea(0,0,0, 0,6,0);
 
-    // Chaflán frontal
-    f5Linea(6,2,6, 4,2,6);  f5Linea(6,2,6, 6,2,4);
-    f5Linea(4,2,6, 6,2,4);  f5Linea(4,4,6, 6,4,4);
-    f5Linea(4,2,6, 4,4,6);  f5Linea(6,2,4, 6,4,4);
+    // --- Horizontales ---
+    // Y=0
+    f5Linea(0,0,0, 0,0,6);  f5Linea(0,0,6, 6,0,6);
+    f5Linea(6,0,6, 6,0,0);  f5Linea(6,0,0, 0,0,0);
+    // Y=2
+    f5Linea(0,2,4, 0,2,6);  f5Linea(0,2,6, 2,2,6);
+    f5Linea(2,2,6, 0,2,4);
 
-    // Chaflán izquierdo
-    f5Linea(0,2,6, 2,2,6);  f5Linea(0,2,6, 0,2,4);
-    f5Linea(0,2,4, 2,2,6);  f5Linea(0,4,4, 2,4,6);
-    f5Linea(0,2,4, 0,4,4);  f5Linea(2,2,6, 2,4,6);
-    f5Linea(2,4,6, 4,4,6);  f5Linea(0,4,4, 0,4,2);
+    f5Linea(4,2,6, 6,2,6);  f5Linea(6,2,6, 6,2,4);
+    f5Linea(6,2,4, 4,2,6);
+    // Y=4
+    f5Linea(0,4,2, 0,4,4);  f5Linea(0,4,4, 2,4,6);
+    f5Linea(2,4,6, 4,4,6);  f5Linea(4,4,6, 6,4,4);
+    f5Linea(6,4,4, 6,4,2);  f5Linea(6,4,2, 0,4,2);
+    // Y=6
+    f5Linea(0,6,0, 0,6,2);  f5Linea(0,6,2, 2,6,2);
+    f5Linea(2,6,2, 2,6,0);  f5Linea(2,6,0, 0,6,0); 
 
-    // Valle superior y bloques en Y = 6
-    f5Linea(0,6,0, 2,6,0);  f5Linea(2,6,0, 2,6,2);
-    f5Linea(2,6,2, 0,6,2);  f5Linea(0,6,2, 0,6,0);
-    f5Linea(4,6,0, 6,6,0);  f5Linea(6,6,0, 6,6,2);
-    f5Linea(6,6,2, 4,6,2);  f5Linea(4,6,2, 4,6,0);
-    f5Linea(2,6,2, 3,4,2);  f5Linea(4,6,2, 3,4,2);
-    f5Linea(2,6,0, 3,4,0);  f5Linea(4,6,0, 3,4,0);
+    f5Linea(4,6,0, 4,6,2);  f5Linea(4,6,2, 6,6,2);
+    f5Linea(6,6,2, 6,6,0);  f5Linea(6,6,0, 4,6,0);
+
+
+
+    // --- Verticales ---
+    // X=0
+    f5Linea(0,0,0, 0,6,0);  f5Linea(0,4,2, 0,6,2);
+    f5Linea(0,2,4, 0,4,4);  f5Linea(0,0,6, 0,2,6);
+    // X=2
+    f5Linea(2,2,6, 2,4,6);
+    // X=4
+    f5Linea(4,2,6, 4,4,6);
+    // X=6
+    f5Linea(6,0,6, 6,2,6);  f5Linea(6,2,4, 6,4,4);
+    f5Linea(6,4,2, 6,6,2);  f5Linea(6,0,0, 6,6,0);
+
+
+
+    // --- Diagonales ---
+    f5Linea(2,6,0, 3,4,0);  f5Linea(3,4,0, 4,6,0);
     f5Linea(3,4,0, 3,4,2);
+    f5Linea(2,6,2, 3,4,2);  f5Linea(3,4,2, 4,6,2);
+
 }

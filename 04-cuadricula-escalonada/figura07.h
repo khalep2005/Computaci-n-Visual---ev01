@@ -38,37 +38,41 @@ void dibujarFigura7() {
 
     // --- Caras Horizontales (Azul) ---
     glColor3f(0.25f, 0.55f, 0.85f);
-    // Base inferior (Y = 0): trapecio trasero + rectángulo frontal
+    // Base inferior (Y = 0)
     f7Quad(0,0,0,  5,0,0,  4,0,1,  1,0,1);
     f7Quad(1,0,1,  4,0,1,  4,0,4,  1,0,4);
-    // Tope superior de la placa trasera (Y = 6)
+    // Tope superior (Y = 6)
     f7Quad(0,6,0,  5,6,0,  4,6,1,  1,6,1);
+
+
 
     // --- Caras Verticales (Amarillo) ---
     glColor3f(0.90f, 0.78f, 0.30f);
-    // Espalda de la placa trasera (Z = 0)
+    // Atras Z = 0
     f7Quad(0,0,0,  5,0,0,  5,6,0,  0,6,0);
-    // Frente inferior (Z = 4)
+    // Frente inferior Z = 4
     f7Quad(1,0,4,  4,0,4,  4,1,4,  1,1,4);
-    // Frente de la placa trasera (Z = 1, a los lados del nervio)
+    // Frente de la placa Z = 1
     f7Quad(1,3,1,  2,3,1,  2,6,1,  1,6,1);
     f7Quad(3,3,1,  4,3,1,  4,6,1,  3,6,1);
     // Laterales de la rampa (X = 1 y X = 4)
     f7Quad(1,0,1,  1,0,4,  1,1,4,  1,3,1);
     f7Quad(4,0,1,  4,0,4,  4,1,4,  4,3,1);
-    // Laterales triangulares del nervio central (X = 2 y X = 3)
+    // Laterales del nervio central (X = 2 y X = 3)
     f7Tri(2,1,4,  2,3,1,  2,6,1);
     f7Tri(3,1,4,  3,3,1,  3,6,1);
 
-    // --- Caras Inclinadas y Chaflanes (Morado) ---
+
+
+    // --- Caras Inclinadas (Morado) ---
     glColor3f(0.65f, 0.40f, 0.80f);
-    // Chaflanes traseros izquierdo y derecho
+    // Chaflanes traseros
     f7Quad(0,0,0,  1,0,1,  1,6,1,  0,6,0);
     f7Quad(4,0,1,  5,0,0,  5,6,0,  4,6,1);
-    // Rampas izquierda y derecha
+    // Rampas laterales
     f7Quad(1,1,4,  2,1,4,  2,3,1,  1,3,1);
     f7Quad(3,1,4,  4,1,4,  4,3,1,  3,3,1);
-    // Cara inclinada del nervio central
+    // Nervio central
     f7Quad(2,1,4,  3,1,4,  3,6,1,  2,6,1);
 
     glDisable(GL_POLYGON_OFFSET_FILL);
@@ -77,27 +81,42 @@ void dibujarFigura7() {
     glColor3f(0.05f, 0.05f, 0.05f);
     glLineWidth(1.5f);
 
-    // Base inferior (Y = 0)
+
+    // --- Horizontales ---
+    // Y=0
     f7Linea(0,0,0, 5,0,0);  f7Linea(5,0,0, 4,0,1);
     f7Linea(4,0,1, 4,0,4);  f7Linea(4,0,4, 1,0,4);
     f7Linea(1,0,4, 1,0,1);  f7Linea(1,0,1, 0,0,0);
-
-    // Tope superior (Y = 6)
+    // Y=1
+    f7Linea(1,1,4, 4,1,4);
+    // Y=3
+    f7Linea(1,3,1, 2,3,1);  f7Linea(3,3,1, 4,3,1);
+    // Y=6
     f7Linea(0,6,0, 5,6,0);  f7Linea(5,6,0, 4,6,1);
     f7Linea(4,6,1, 1,6,1);  f7Linea(1,6,1, 0,6,0);
 
-    // Aristas verticales de la placa trasera y chaflanes
-    f7Linea(0,0,0, 0,6,0);  f7Linea(5,0,0, 5,6,0);
-    f7Linea(1,0,1, 1,6,1);  f7Linea(4,0,1, 4,6,1);
 
-    // Frente inferior y rampa
-    f7Linea(1,0,4, 1,1,4);  f7Linea(4,0,4, 4,1,4);
-    f7Linea(1,1,4, 4,1,4);
+
+    // --- Verticales ---
+    // X=0
+    f7Linea(0,0,0, 0,6,0);
+    // X=1
+    f7Linea(1,0,1, 1,6,1);  f7Linea(1,0,4, 1,1,4);
+    // X=2
+    f7Linea(2,3,1, 2,6,1);
+    // X=3
+    f7Linea(3,3,1, 3,6,1);
+    // X=4
+    f7Linea(4,0,1, 4,6,1);  f7Linea(4,0,4, 4,1,4);
+    // X=5
+    f7Linea(5,0,0, 5,6,0);
+
+
+
+    // --- Diagonales ---
+    // Rampas laterales
     f7Linea(1,1,4, 1,3,1);  f7Linea(4,1,4, 4,3,1);
-    f7Linea(1,3,1, 2,3,1);  f7Linea(3,3,1, 4,3,1);
-
     // Nervio central
-    f7Linea(2,1,4, 2,6,1);  f7Linea(3,1,4, 3,6,1);
     f7Linea(2,1,4, 2,3,1);  f7Linea(3,1,4, 3,3,1);
-    f7Linea(2,3,1, 2,6,1);  f7Linea(3,3,1, 3,6,1);
+    f7Linea(2,1,4, 2,6,1);  f7Linea(3,1,4, 3,6,1);
 }
