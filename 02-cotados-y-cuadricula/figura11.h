@@ -59,43 +59,48 @@ void dibujarFigura11() {
     glPolygonOffset(1.0f, 1.0f);
 
     // --- Planos horizontales ---
-    glColor3f(0.40f, 0.85f, 0.65f);
     // Techo (Y = 5.8)
+    glColor3f(0.55f, 0.82f, 0.98f);
     f11Quad(0,H,zf3,  W,H,zf3,  W,H,zn3,  0,H,zn3);
     // Tope de la base (Y = 1.8), dividido alrededor de la muesca
+    glColor3f(0.40f, 0.70f, 0.92f);
     f11Quad(XC,YB,zf1,  XN,YB,zf1,  XN,YB,zn1,  XC,YB,zn1);
     f11Quad(XN,YB,zf1,  W,YB,zf1,   W,YB,N0,    XN,YB,N0);
     f11Quad(XN,YB,N1,   W,YB,N1,    W,YB,zn1,   XN,YB,zn1);
     // Cara inferior del brazo (Y = 4.5)
-    glColor3f(0.30f, 0.70f, 0.50f);
+    glColor3f(0.30f, 0.55f, 0.78f);
     f11Quad(XC,YA,zf2,  W,YA,zf2,  W,YA,zn2,  XC,YA,zn2);
     // Piso (Y = 0), dividido alrededor de la muesca
-    glColor3f(0.25f, 0.25f, 0.30f);
+    glColor3f(0.24f, 0.26f, 0.32f);
     f11Quad(0,0,0,   W,0,0,   W,0,N0,  0,0,N0);
     f11Quad(0,0,N0,  XN,0,N0, XN,0,N1, 0,0,N1);
     f11Quad(0,0,N1,  W,0,N1,  W,0,L,   0,0,L);
 
     // --- Planos verticales ---
-    glColor3f(0.20f, 0.55f, 0.40f);
     // Cara trasera X = 0
+    glColor3f(0.20f, 0.38f, 0.62f);
     f11Quad(0,0,0,  0,0,L,  0,H,zn3,  0,H,zf3);
     // Cara interior de la columna X = 2.0
+    glColor3f(0.95f, 0.82f, 0.35f);
     f11Quad(XC,YB,zf1,  XC,YB,zn1,  XC,YA,zn2,  XC,YA,zf2);
+    // Frente de la base y del brazo (X = 4.4)
+    glColor3f(0.88f, 0.68f, 0.25f);
     // Frente de la base, tramo cercano (Z = 6.4 .. extremo)
     f11Quad(W,0,N1,  W,0,L,  W,YB,zn1,  W,YB,N1);
     // Frente de la base, tramo lejano (extremo .. Z = 3.2)
     f11Quad(W,0,0,   W,0,N0, W,YB,N0,    W,YB,zf1);
     // Frente del brazo
     f11Quad(W,YA,zf2,  W,YA,zn2,  W,H,zn3,  W,H,zf3);
+    // Paredes internas de la muesca (X = 3.4, Z = 3.2 y Z = 6.4)
+    glColor3f(0.85f, 0.45f, 0.25f);
     // Fondo de la muesca X = 3.4
     f11Quad(XN,0,N0,  XN,0,N1,  XN,YB,N1,  XN,YB,N0);
     // Paredes laterales de la muesca (Z = 3.2 y Z = 6.4)
-    glColor3f(0.15f, 0.45f, 0.35f);
     f11Quad(XN,0,N0,  W,0,N0,  W,YB,N0,  XN,YB,N0);
     f11Quad(XN,0,N1,  W,0,N1,  W,YB,N1,  XN,YB,N1);
 
     // --- Planos inclinados (extremos del perfil en C) ---
-    glColor3f(0.25f, 0.65f, 0.48f);
+    glColor3f(0.68f, 0.52f, 0.88f);
     // Extremo cercano
     f11Quad(0,0,L,    W,0,L,    W,YB,zn1,  0,YB,zn1);   // base
     f11Quad(0,YB,zn1, XC,YB,zn1, XC,YA,zn2, 0,YA,zn2);  // columna

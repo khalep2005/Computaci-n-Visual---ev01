@@ -31,21 +31,21 @@ void dibujarFigura12() {
     // =====================================================
     glBegin(GL_QUADS);
         // Base Y = 0
-        glColor3f(0.25f, 0.25f, 0.3f);
+        glColor3f(0.20f, 0.22f, 0.26f);
         f12Quad(0,0,0,  8.7f,0,0,  8.7f,0,4.8f,  0,0,4.8f);
 
         // Cara frontal (Z = 4.8)
-        glColor3f(0.85f, 0.35f, 0.35f);
+        glColor3f(0.24f, 0.48f, 0.78f);
         f12Quad(0,0,4.8f,  8.7f,0,4.8f,  8.7f,1.5f,4.8f,  0,1.5f,4.8f);
         f12Quad(0,1.5f,4.8f,  8.7f,1.5f,4.8f,  8.7f,4.6f,4.8f,  4.0f,4.6f,4.8f);
 
         // Cara trasera (Z = 0)
-        glColor3f(0.75f, 0.28f, 0.28f);
+        glColor3f(0.20f, 0.40f, 0.68f);
         f12Quad(0,0,0,  8.7f,0,0,  8.7f,1.5f,0,  0,1.5f,0);
         f12Quad(0,1.5f,0,  8.7f,1.5f,0,  8.7f,4.6f,0,  4.0f,4.6f,0);
 
         // Izquierda (X = 0)
-        glColor3f(0.7f, 0.25f, 0.25f);
+        glColor3f(0.18f, 0.36f, 0.62f);
         f12Quad(0,0,0,  0,0,4.8f,  0,1.5f,4.8f,  0,1.5f,0);
     glEnd();
 
@@ -53,7 +53,7 @@ void dibujarFigura12() {
     // 2. CARA DERECHA / PARED TRASERA (X = 8.7) CON LA "T INVERTIDA" AMPLIA ABIERTA
     // =====================================================
     glBegin(GL_QUADS);
-        glColor3f(0.65f, 0.22f, 0.22f);
+        glColor3f(0.28f, 0.52f, 0.82f);
         // Franja inferior (Y = 0..2.3), completa
         f12Quad(8.7f,0,0,     8.7f,0,4.8f,     8.7f,yT0,4.8f,   8.7f,yT0,0);
         // Franjas laterales de la base ancha del tunel (Y = 2.3..3.98)
@@ -68,7 +68,7 @@ void dibujarFigura12() {
     // 3. RAMPA INCLINADA Y TECHOS (agujero grande hasta X = 3.20)
     // =====================================================
     glBegin(GL_QUADS);
-        glColor3f(0.95f, 0.55f, 0.35f);
+        glColor3f(0.45f, 0.72f, 0.95f);
         // Antes de la boca (X = 0..xF), todo el ancho
         f12Quad(0,1.5f,0,      0,1.5f,4.8f,     xF,yT0,4.8f,    xF,yT0,0);
         // Junto a la boca grande (X = xF..3.20), a los lados del agujero
@@ -79,7 +79,7 @@ void dibujarFigura12() {
         f12Quad(xC,yT1,2.8f,   xC,yT1,4.8f,     4.0f,4.6f,4.8f,  4.0f,4.6f,2.8f);
 
         // Techos planos superiores (Y = 4.6)
-        glColor3f(0.98f, 0.7f, 0.45f);
+        glColor3f(0.60f, 0.82f, 0.98f);
         f12Quad(4.0f,4.6f,0,     4.0f,4.6f,2.0f,   8.7f,4.6f,2.0f,  8.7f,4.6f,0);
         f12Quad(4.0f,4.6f,2.8f,  4.0f,4.6f,4.8f,   8.7f,4.6f,4.8f,  8.7f,4.6f,2.8f);
     glEnd();
@@ -88,7 +88,7 @@ void dibujarFigura12() {
     // 4. RANURA SUPERIOR (tallo de la T): paredes laterales desde X = 3.20
     // =====================================================
     glBegin(GL_QUADS);
-        glColor3f(0.6f, 0.2f, 0.2f);
+        glColor3f(0.85f, 0.42f, 0.22f);
         // Paredes laterales inclinadas (X = 3.20..4.0)
         f12Quad(xC,yT1,2.0f,   4.0f,yT1,2.0f,   4.0f,4.6f,2.0f,  xC,yT1,2.0f);
         f12Quad(xC,yT1,2.8f,   4.0f,yT1,2.8f,   4.0f,4.6f,2.8f,  xC,yT1,2.8f);
@@ -102,16 +102,16 @@ void dibujarFigura12() {
     // =====================================================
     glBegin(GL_QUADS);
         // Piso (Y = 2.3)
-        glColor3f(0.8f, 0.45f, 0.25f);
+        glColor3f(0.92f, 0.65f, 0.25f);
         f12Quad(xF,yT0,zT0,  8.7f,yT0,zT0,  8.7f,yT0,zT1,  xF,yT0,zT1);
 
         // Paredes laterales del tunel (Z = 1.0 y Z = 3.8)
-        glColor3f(0.6f, 0.2f, 0.2f);
+        glColor3f(0.85f, 0.42f, 0.22f);
         f12Quad(xF,yT0,zT0,  8.7f,yT0,zT0,  8.7f,yT1,zT0,  xC,yT1,zT0);
         f12Quad(xF,yT0,zT1,  8.7f,yT0,zT1,  8.7f,yT1,zT1,  xC,yT1,zT1);
 
         // Techo interior del tunel (Y = 3.98): desde X = 3.20 hasta la pared trasera X = 8.7
-        glColor3f(0.5f, 0.17f, 0.17f);
+        glColor3f(0.65f, 0.24f, 0.16f);
         f12Quad(xC,yT1,zT0,  8.7f,yT1,zT0,  8.7f,yT1,2.0f,  xC,yT1,2.0f);
         f12Quad(xC,yT1,2.8f, 8.7f,yT1,2.8f,  8.7f,yT1,zT1,   xC,yT1,zT1);
     glEnd();
