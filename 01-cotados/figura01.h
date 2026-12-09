@@ -94,3 +94,87 @@ inline void tapaInclinadaCaras(float x0, float x1,
                                float yInicio, float ySuperior,
                                float yInferior) {
     const float A0x=x0, A1x=x1;
+
+    // Cara inclinada superior (morado claro).
+    glColor3f(0.82f, 0.68f, 0.93f);
+    quad(A0x, yInicio, z0, A1x, yInicio, z0, A1x, ySuperior, z1, A0x, ySuperior, z1);
+
+    // Cara inclinada inferior (morado medio).
+    glColor3f(0.72f, 0.58f, 0.85f);
+    quad(A0x, yInicio, z0, A0x, yInferior, z1, A1x, yInferior, z1, A1x, yInicio, z0);
+
+    // Cara vertical posterior en z1 (amarillo suave).
+    glColor3f(0.99f, 0.92f, 0.70f);
+    quad(A0x, yInferior, z1, A0x, ySuperior, z1, A1x, ySuperior, z1, A1x, yInferior, z1);
+
+    // Tapas triangulares laterales en x0 y x1 (ocre lateral).
+    glColor3f(0.91f, 0.82f, 0.59f);
+    tri(A0x, yInicio, z0, A0x, ySuperior, z1, A0x, yInferior, z1);
+    tri(A1x, yInicio, z0, A1x, yInferior, z1, A1x, ySuperior, z1);
+}
+
+// Dibuja las 9 aristas del prisma triangular inclinado.
+inline void tapaInclinadaAristas(float x0, float x1,
+                                 float z0, float z1,
+                                 float yInicio, float ySuperior,
+                                 float yInferior) {
+    glBegin(GL_LINES);
+        // Triangulo lateral en x0 (3 aristas).
+        glVertex3f(x0, yInicio,   z0); glVertex3f(x0, ySuperior, z1);
+        glVertex3f(x0, ySuperior, z1); glVertex3f(x0, yInferior, z1);
+        glVertex3f(x0, yInferior, z1); glVertex3f(x0, yInicio,   z0);
+
+        // Triangulo lateral en x1 (3 aristas).
+        glVertex3f(x1, yInicio,   z0); glVertex3f(x1, ySuperior, z1);
+        glVertex3f(x1, ySuperior, z1); glVertex3f(x1, yInferior, z1);
+        glVertex3f(x1, yInferior, z1); glVertex3f(x1, yInicio,   z0);
+
+        // Aristas transversales entre x0 y x1 (3 aristas).
+        glVertex3f(x0, yInicio,   z0); glVertex3f(x1, yInicio,   z0);
+        glVertex3f(x0, ySuperior, z1); glVertex3f(x1, ySuperior, z1);
+        glVertex3f(x0, yInferior, z1); glVertex3f(x1, yInferior, z1);
+    glEnd();
+}
+
+} // namespace figura01
+
+inline void dibujarFigura1() {
+    // Cotas en mm / 10: X = [0..3.5], Y = [0..5.0], Z = [0..5.0]
+    const float ANCHO       = 3.5f;   // 35 mm
+    const float PROF_TOTAL  = 5.0f;   // 50 mm
+    const float ESPESOR     = 1.2f;   // 12 mm
+    const float ALT_FRENTE  = 2.5f;   // 25 mm
+    const float ALT_MAX     = 5.0f;   // 50 mm
+    const float Z_RAMPA     = 4.33f;  // 25 * tan(60 deg) = 43.30 mm
+    const float ANCHO_RAN   = 2.0f;   // 20 mm
+    const float X_RAN_0     = (ANCHO - ANCHO_RAN) * 0.5f; // 0.75
+    const float X_RAN_1     = X_RAN_0 + ANCHO_RAN;        // 2.75
+
+    // 1. Caras rellenas
+    glEnable(GL_POLYGON_OFFSET_FILL);
+    glPolygonOffset(1.0f, 1.0f);
+
+    // Base posterior completa (Y = 0..1.2, Z = 1.2..5.0)
+    figura01::cajaCaras(0.0f, 0.0f, ESPESOR, ANCHO, ESPESOR, PROF_TOTAL);
+    // Patas frontales flanqueando la ranura interior (X = [0..0.75] y [2.75..3.5])
+    figura01::cajaCaras(0.0f, 0.0f, 0.0f, X_RAN_0, ESPESOR, ESPESOR);
+    figura01::cajaCaras(X_RAN_1, 0.0f, 0.0f, ANCHO, ESPESOR, ESPESOR);
+    // Columna frontal superior sobre la ranura (Y = 1.2..2.5, Z = 0..1.2)
+    figura01::cajaCaras(0.0f, ESPESOR, 0.0f, ANCHO, ALT_FRENTE, ESPESOR);
+    // Tapa inclinada superior (de z=0, y=2.5 a z=4.33, y=[3.8..5.0])
+    figura01::tapaInclinadaCaras(0.0f, ANCHO, 0.0f, Z_RAMPA,
+                                  ALT_FRENTE, ALT_MAX, ALT_MAX - ESPESOR);
+
+    glDisable(GL_POLYGON_OFFSET_FILL);
+
+    // 2. Aristas negras
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glLineWidth(2.5f);
+    figura01::cajaAristas(0.0f, 0.0f, ESPESOR, ANCHO, ESPESOR, PROF_TOTAL);
+    figura01::cajaAristas(0.0f, 0.0f, 0.0f, X_RAN_0, ESPESOR, ESPESOR);
+    figura01::cajaAristas(X_RAN_1, 0.0f, 0.0f, ANCHO, ESPESOR, ESPESOR);
+    figura01::cajaAristas(0.0f, ESPESOR, 0.0f, ANCHO, ALT_FRENTE, ESPESOR);
+    figura01::tapaInclinadaAristas(0.0f, ANCHO, 0.0f, Z_RAMPA,
+                                    ALT_FRENTE, ALT_MAX, ALT_MAX - ESPESOR);
+    glLineWidth(1.0f);
+}

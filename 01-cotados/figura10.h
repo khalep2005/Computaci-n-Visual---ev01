@@ -94,3 +94,33 @@ inline void dibujarFigura10() {
     // 1. BRAZO FRONTAL ALARGADO
     // =====================================================
     // 72 - 40 = 32 mm de tramo frontal antes del cuerpo posterior.
+    figura10::cajaCaras(0.0f, 0.0f, Z_INICIO_BRAZO,
+                        X_INICIO_BLOQUE, ALTURA_BRAZO, Z_INICIO_BRAZO + ANCHO_BRAZO);
+
+    // =====================================================
+    // 2. BLOQUE ALTO POSTERIOR
+    // =====================================================
+    figura10::cajaCaras(X_INICIO_BLOQUE, 0.0f, 0.0f,
+                        LARGO_TOTAL, ALTURA_MAX, ANCHO_SUPERIOR);
+
+    // =====================================================
+    // 3. PLATAFORMA INFERIOR DEL ESCALON INTERIOR
+    // =====================================================
+    figura10::cajaCaras(X_INICIO_BLOQUE, 0.0f, ANCHO_SUPERIOR,
+                        LARGO_TOTAL, ALTURA_ESCALON, ANCHO_TOTAL);
+
+    glDisable(GL_POLYGON_OFFSET_FILL);
+
+    // =====================================================
+    // 4. ARISTAS NEGRAS
+    // =====================================================
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glLineWidth(2.5f);
+    figura10::cajaAristas(0.0f, 0.0f, Z_INICIO_BRAZO,
+                          X_INICIO_BLOQUE, ALTURA_BRAZO, Z_INICIO_BRAZO + ANCHO_BRAZO);
+    figura10::cajaAristas(X_INICIO_BLOQUE, 0.0f, 0.0f,
+                          LARGO_TOTAL, ALTURA_MAX, ANCHO_SUPERIOR);
+    figura10::cajaAristas(X_INICIO_BLOQUE, 0.0f, ANCHO_SUPERIOR,
+                          LARGO_TOTAL, ALTURA_ESCALON, ANCHO_TOTAL);
+    glLineWidth(1.0f);
+}
